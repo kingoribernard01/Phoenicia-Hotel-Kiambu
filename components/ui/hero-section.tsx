@@ -3,20 +3,6 @@ import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Shape, ExtrudeGeometry } from 'three';
 
-// Fix for missing JSX.IntrinsicElements types
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      mesh: any;
-      meshPhysicalMaterial: any;
-      group: any;
-      ambientLight: any;
-      directionalLight: any;
-      pointLight: any;
-    }
-  }
-}
-
 const Box = ({ position, rotation }: { position: [number, number, number], rotation: [number, number, number] }) => {
     const shape = new Shape();
     const angleStep = Math.PI * 0.5;

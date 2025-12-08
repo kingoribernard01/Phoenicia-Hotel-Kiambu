@@ -1,6 +1,8 @@
+import React from "react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Wifi, Waves, Car, Utensils } from "lucide-react";
+import { useBooking } from "../context/BookingContext";
 
 const features = [
   {
@@ -26,6 +28,8 @@ const features = [
 ];
 
 export const Hero = () => {
+  const { openBooking } = useBooking();
+
   return (
     <div id="home" className="min-h-[100svh] w-full flex flex-col items-center justify-center p-4 relative overflow-hidden">
       <div className='absolute inset-0 z-0'>
@@ -52,7 +56,7 @@ export const Hero = () => {
               Perfect for business travelers and leisure seekers alike, located on Mushroom Road.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 items-center pt-4">
-              <Button size="lg" className="h-14 px-8 text-base bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-full shadow-lg hover:shadow-amber-500/20 transition-all duration-300 w-full sm:w-auto">
+              <Button onClick={() => openBooking()} size="lg" className="h-14 px-8 text-base bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-full shadow-lg hover:shadow-amber-500/20 transition-all duration-300 w-full sm:w-auto">
                 Book Your Stay
               </Button>
               <Button size="lg" variant="outline" className="h-14 px-8 text-base border-white/20 bg-white/5 hover:bg-white/10 text-white rounded-full backdrop-blur-sm w-full sm:w-auto transition-all">

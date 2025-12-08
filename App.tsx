@@ -11,23 +11,32 @@ import { Testimonials } from './components/Testimonials';
 import { Gallery } from './components/Gallery';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { BookingProvider } from './context/BookingContext';
+import { BookingModal } from './components/BookingModal';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans">
-      <Navbar />
-      <Hero />
-      <Booking />
-      <About />
-      <Rooms />
-      <Amenities />
-      <Dining />
-      <Events />
-      <Testimonials />
-      <Gallery />
-      <Contact />
-      <Footer />
-    </div>
+    <BookingProvider>
+      <div className="min-h-screen bg-white text-slate-900 font-sans">
+        <Navbar />
+        <Hero />
+        <Booking />
+        <About />
+        <Rooms />
+        <Amenities />
+        <Dining />
+        <Events />
+        <Testimonials />
+        <Gallery />
+        <Contact />
+        <Footer />
+        
+        {/* Global Components */}
+        <BookingModal />
+        <FloatingWhatsApp />
+      </div>
+    </BookingProvider>
   );
 }
 

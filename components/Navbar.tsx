@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "./ui/button";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useBooking } from "../context/BookingContext";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const { openBooking } = useBooking();
 
   const navLinks = [
     { name: "Home", href: "#home" },
@@ -103,7 +105,7 @@ export const Navbar = () => {
             </a>
           ))}
           <Button 
-            onClick={(e) => scrollToSection(e as any, "#booking")}
+            onClick={() => openBooking()}
             className={cn(
             "rounded-full px-6 font-semibold shadow-md transition-transform hover:scale-105",
              isScrolled ? "bg-amber-500 hover:bg-amber-600 text-black" : "bg-white text-slate-900 hover:bg-slate-100"
@@ -135,7 +137,10 @@ export const Navbar = () => {
             </a>
           ))}
           <Button 
-            onClick={(e) => scrollToSection(e as any, "#booking")}
+            onClick={() => {
+              openBooking();
+              setIsMobileMenuOpen(false);
+            }}
             className="w-full bg-amber-500 hover:bg-amber-600 text-black h-12 text-lg mt-2"
           >
             Book Now

@@ -1,3 +1,4 @@
+import React from "react";
 import { Quote, Star } from "lucide-react";
 
 export const Testimonials = () => {

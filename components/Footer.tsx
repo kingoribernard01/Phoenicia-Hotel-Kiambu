@@ -1,3 +1,4 @@
+import React from "react";
 import { Facebook, Instagram, Twitter, MapPin, Phone, Mail, ArrowUp } from "lucide-react";
 
 export const Footer = () => {

@@ -1,7 +1,11 @@
+import React from "react";
 import { Button } from "./ui/button";
 import { Calendar as CalendarIcon, Users, ChevronDown } from "lucide-react";
+import { useBooking } from "../context/BookingContext";
 
 export const Booking = () => {
+  const { openBooking } = useBooking();
+
   return (
     <section id="booking" className="py-20 bg-amber-50 border-b border-amber-100">
       <div className="container mx-auto px-4">
@@ -11,7 +15,7 @@ export const Booking = () => {
             <p className="text-slate-500 mt-2">Check availability and book your perfect getaway</p>
           </div>
           
-          <form className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
             <div className="space-y-2">
               <label className="text-xs font-bold text-slate-500 uppercase tracking-wide ml-1">Check In</label>
               <div className="relative">
@@ -58,10 +62,13 @@ export const Booking = () => {
               </div>
             </div>
 
-            <Button className="w-full bg-amber-500 hover:bg-amber-600 text-black font-bold h-[50px] rounded-xl text-base shadow-lg shadow-amber-500/20 transition-all hover:translate-y-[-2px]">
+            <Button 
+                onClick={() => openBooking()}
+                className="w-full bg-amber-500 hover:bg-amber-600 text-black font-bold h-[50px] rounded-xl text-base shadow-lg shadow-amber-500/20 transition-all hover:translate-y-[-2px]"
+            >
               Check Availability
             </Button>
-          </form>
+          </div>
         </div>
       </div>
     </section>
